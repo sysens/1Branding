@@ -3,7 +3,8 @@ import { nextTick, onBeforeUnmount, ref, watch } from "vue";
 import AuraBlob from "~/components/ui/AuraBlob.vue";
 import LeadForm from "~/components/contacts/LeadForm.vue";
 
-// The request form as a modal: the aura with the "1" on top, then the form
+// The request form as a modal: the aura on top (the sphere alone, without the
+// "1" that floats in it on other uses of the blob), then the form
 // (components/contacts/LeadForm.vue). Mounted once for the whole site, on its
 // first opening (app.vue), so the aura's WebGL code loads only then; any
 // button can open it (useContactModal), as can every link to
@@ -90,7 +91,7 @@ onBeforeUnmount(() => {
           </button>
 
           <div class="contact-modal__aura">
-            <AuraBlob :scale="1.15" :dpr="1.5" :logo-size="0.4" :label="t('contacts.modal.title')" />
+            <AuraBlob :scale="1.25" :dpr="1.5" :show-logo="false" :label="t('contacts.modal.title')" />
           </div>
 
           <LeadForm class="contact-modal__form" />
@@ -172,8 +173,7 @@ html.ob-modal-open {
 .contact-modal__aura {
   position: relative;
   z-index: 0;
-  height: 15.5rem;
-  margin-bottom: -0.5rem;
+  height: 17rem;
 }
 
 /* The renderer's canvas is opaque black outside the aura: blended with "screen"
@@ -197,7 +197,7 @@ html.ob-modal-open {
 /* A short or narrow screen: a smaller aura leaves the form more room. */
 @media (max-height: 760px), (max-width: 480px) {
   .contact-modal__aura {
-    height: 11rem;
+    height: 12.5rem;
   }
 }
 

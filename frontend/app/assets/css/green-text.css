@@ -16,7 +16,10 @@
 
    .ob-green--solid is the same green without the patches, for letters that
    are each their own box (words animated letter by letter): a patch per
-   letter would stripe the word. */
+   letter would stripe the word. (No one wears it now: the landing's
+   statements, which are such letters, keep the lit green and fix its ground
+   to the screen with background-attachment, so one gradient runs across the
+   letters; see OneSystemStats.vue.) */
 @property --green-dark-x {
   syntax: "<percentage>";
   inherits: false;

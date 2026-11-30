@@ -21,6 +21,8 @@ const props = withDefaults(defineProps<{
   /** The mark's height as a share of the smaller side (0.15 to 0.48). */
   logoSize?: number;
   floatLogo?: boolean;
+  /** Draw the "1" inside the aura; off, the aura stands alone. */
+  showLogo?: boolean;
   label?: string;
 }>(), {
   speed: 0.5,
@@ -36,6 +38,7 @@ const props = withDefaults(defineProps<{
   logoColor: "#1a1a1a",
   logoSize: 0.4,
   floatLogo: true,
+  showLogo: true,
   label: "OneBranding aura",
 });
 
@@ -53,7 +56,7 @@ const options = () => ({
   paused: props.paused,
   cursorInteraction: props.cursorInteraction,
   dpr: props.dpr,
-  showLogo: true,
+  showLogo: props.showLogo,
   floatLogo: props.floatLogo,
   logoColor: props.logoColor,
   logoSize: props.logoSize,
@@ -66,7 +69,7 @@ onMounted(() => {
 watch(() => [
   props.speed, props.intensity, props.grain, props.scale, props.color, props.midColor,
   props.deepColor, props.paused, props.cursorInteraction, props.dpr, props.floatLogo,
-  props.logoColor, props.logoSize,
+  props.logoColor, props.logoSize, props.showLogo,
 ], () => engine?.update(options()));
 
 onBeforeUnmount(() => {
@@ -83,7 +86,7 @@ onBeforeUnmount(() => {
     :style="{ '--one-aura-logo-size': `calc(var(--one-aura-side, 600px) * ${logoSize})` }"
   >
     <canvas ref="canvas" class="one-aura__canvas" aria-hidden="true" />
-    <div class="one-aura__overlay">
+    <div v-if="showLogo" class="one-aura__overlay">
       <svg class="one-aura__logo" viewBox="384 214 182 274" :fill="logoColor" :data-float="floatLogo ? 'true' : 'false'" aria-hidden="true">
         <path d="M482.8 214.3H565.5L493.5 487.2C464 487.2 435.5 481.8 409.5 470.8L451 322L530.5 299.5H384Z" />
       </svg>

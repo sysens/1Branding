@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
               v-for="char in word.chars"
               :key="char.index"
               class="stats__char"
-              :class="{ 'stats__char--accent ob-green ob-green--solid': char.accent }"
+              :class="{ 'stats__char--accent ob-green': char.accent }"
               :style="{ '--i': char.index }"
             >{{ char.char }}</span></span>{{ wordIndex < line.words.length - 1 ? " " : "" }}
           </template>
@@ -238,11 +238,12 @@ onBeforeUnmount(() => {
   will-change: opacity, filter, scale;
 }
 
-.stats__char--accent {
-  background: linear-gradient(180deg, #00e429 18%, #00b92f 55%, #009a32 88%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* The site's lit green (.ob-green). Each letter is a box of its own, and a
+   gradient per box striped the word (it was the flat green for that), so the
+   ground is fixed to the screen: every letter shows its own piece of one
+   gradient, which runs on across the word. */
+.stats__char.stats__char--accent {
+  background-attachment: fixed !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

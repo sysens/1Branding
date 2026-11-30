@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The band under the page title: the word "Connect" and a green spark, over
+// The band under the page title: the word "Contact" and a green spark, over
 // and over, drifting left. Decorative (the page title and the details below say
 // everything), so hidden from screen readers; the motion stops for visitors who
 // ask for less of it.
