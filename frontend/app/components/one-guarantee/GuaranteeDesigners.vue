@@ -57,9 +57,9 @@ onBeforeUnmount(() => {
     <div class="og-designers__body">
       <p class="og-designers__figure">
         <span class="og-designers__count type-display-xl">
-          <span class="og-designers__number">{{ t("oneGuarantee.designers.number") }}</span><span class="sr-only">+</span>
+          <span class="og-designers__number">{{ t("oneGuarantee.designers.number") }}</span><span class="og-designers__plus" aria-hidden="true">+</span><span class="sr-only">+</span>
         </span>
-        <span v-rise class="og-designers__word type-display-m og-grad ob-green" :style="{ '--chars': t('oneGuarantee.designers.word').length }">{{ t("oneGuarantee.designers.word") }}<span class="og-designers__plus" aria-hidden="true">+</span></span>
+        <span v-rise class="og-designers__word type-display-m og-grad ob-green" :style="{ '--chars': t('oneGuarantee.designers.word').length }">{{ t("oneGuarantee.designers.word") }}</span>
       </p>
       <p v-rise class="og-designers__text type-intro">{{ t("oneGuarantee.designers.text") }}</p>
     </div>
@@ -140,10 +140,10 @@ onBeforeUnmount(() => {
   margin: 0;
 }
 
-/* "500": one clean outline, fading towards its foot. (It had a second,
+/* "500+": one clean outline, fading towards its foot. (It had a second,
    finer outline just off the first, which read as a doubled, frayed line.)
-   Its "+" stands lower, at the upper right of the word under it (see the
-   word), where the number's foot meets the word, drawn the same way.
+   Its "+" is small and stands right after the number, low on the last "0"'s
+   side, drawn the same way (see the plus).
    The letters are tracked tight (-0.04em), which leaves the box a little
    narrower than the last glyph: an edge of padding, taken back in margin,
    keeps the mask from cutting the last "0" flat. */
@@ -164,33 +164,32 @@ onBeforeUnmount(() => {
 
 /* "Designers" stands over the foot of the number. The word is as long as its
    language makes it ("дизайнеров" is a tenth wider), so its size is also held
-   to what fits the screen: a bold letter is about 0.58em wide, and the "+"
-   hanging at the word's right needs its width kept free on both sides (the
-   word stays in the middle of the page). The gradient is clipped to the
-   word's box, which the tight tracking leaves short of the last "s": an edge
-   of padding, taken back in margin, keeps that "s" whole. */
+   to what fits the screen: a bold letter is about 0.58em wide. The gradient
+   is clipped to the word's box, which the tight tracking leaves short of the
+   last "s": an edge of padding, taken back in margin, keeps that "s" whole. */
 .og-designers__word {
   position: relative;
   margin-top: -0.52em;
   padding-bottom: 0.14em;
   padding-inline: 0.06em;
   margin-inline: -0.06em;
-  font-size: min(var(--type-display-m-size), (100vw - 2.5rem) / ((var(--chars, 9) + 1.5) * 0.58));
+  font-size: min(var(--type-display-m-size), (100vw - 2.5rem) / ((var(--chars, 9) + 0.5) * 0.58));
   line-height: 1;
   white-space: nowrap;
 }
 
-/* The "+" of "500+": outside the word's box, at its upper right, small. It is
-   the number's, so it is drawn like the number (an outline in its green,
-   fading towards its foot), not in the word's fill. The line is finer than
-   the number's (its own size is a third of the number's) but as thick on
-   screen as makes a hollow still show in the bar. */
+/* The "+" of "500+": small (a third of the number's size), hanging off the
+   number's right, outside its box, so "500" stays in the middle over the
+   word. It stands low, by the foot of the last "0", which is where the "+"
+   was asked to be. It is drawn like the number (an outline in its green,
+   fading towards its foot). Its line is finer than the number's, as it is
+   a third of the size, but thick enough on screen for the bar to show hollow. */
 .og-designers__plus {
   position: absolute;
-  top: 0.12em;
+  top: 1.3em; /* of its own size: 0.42 of the number's */
   left: calc(100% + 0.1em);
   padding-inline: 0.06em;
-  font-size: 0.62em;
+  font-size: 0.32em;
   font-weight: 700;
   line-height: 1;
   color: transparent;
