@@ -26,7 +26,15 @@ const props = withDefaults(
 const logoScale = (ratio?: number) => (ratio ? Math.min(1.35, Math.max(0.45, Math.sqrt(3 / ratio))) : 1);
 
 const baseLogos = computed(() => props.logos
-  .map((src, i) => ({ src, alt: props.alts[i] ?? "", style: { "--logo-scale": logoScale(props.ratios[i]).toFixed(3) } }))
+  .map((src, i) => ({
+    src,
+    alt: props.alts[i] ?? "",
+    style: { "--logo-scale": logoScale(props.ratios[i]).toFixed(3) },
+    // The artwork's shape, so the strip keeps each logo's width before it loads
+    // (CSS sets the height; the width follows from these).
+    width: props.ratios[i] ? Math.round(100 * props.ratios[i]!) : undefined,
+    height: props.ratios[i] ? 100 : undefined,
+  }))
   .filter((logo) => Boolean(logo.src)));
 
 const MIN_ITEMS_FOR_SMOOTH = 24;
@@ -64,6 +72,8 @@ const marqueeDuration = computed(() => {
             v-for="(logo, i) in loopedLogos"
             :key="'a-' + i"
             :src="logo.src"
+            :width="logo.width"
+            :height="logo.height"
             :style="logo.style"
             :alt="i < baseLogos.length ? logo.alt : ''"
             class="h-[1.6875rem] w-auto max-w-[9.375rem] md:max-w-[15.625rem] shrink-0 object-contain md:h-[3.0625rem] opacity-90 select-none pointer-events-none"
@@ -78,6 +88,8 @@ const marqueeDuration = computed(() => {
             v-for="(logo, i) in loopedLogos"
             :key="'b-' + i"
             :src="logo.src"
+            :width="logo.width"
+            :height="logo.height"
             :style="logo.style"
             alt=""
             class="h-[1.6875rem] w-auto max-w-[9.375rem] md:max-w-[15.625rem] shrink-0 object-contain md:h-[3.0625rem] opacity-90 select-none pointer-events-none"

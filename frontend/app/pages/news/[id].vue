@@ -125,6 +125,13 @@ usePageSeo({
   alternates: articleLocales,
 });
 
+// The same dates and author as the BlogPosting above, for link previews.
+useSeoMeta({
+  articlePublishedTime: () => validDate(news.value?.publishedAt || news.value?.createdAt),
+  articleModifiedTime: () => validDate(news.value?.updatedAt),
+  articleAuthor: () => [`${origin}/about`],
+});
+
 const pageRoot = ref<HTMLElement | null>(null);
 
 useGsapContext(pageRoot, ({ gsap }) => {

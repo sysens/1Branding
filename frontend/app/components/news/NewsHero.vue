@@ -95,6 +95,8 @@ const rightImg = computed(() => resolveImage(images.value?.[1]?.url));
             v-if="leftImg"
             :src="leftImg"
             :alt="title"
+            width="476"
+            height="531"
             loading="lazy"
             class="leftSide leftImg w-full h-full object-cover md:rounded-l-[1.875rem] mb-[0.3125rem]"
           >
@@ -105,6 +107,8 @@ const rightImg = computed(() => resolveImage(images.value?.[1]?.url));
             v-if="rightImg"
             :src="rightImg"
             :alt="title"
+            width="924"
+            height="531"
             loading="lazy"
             class="rightSide rightImg w-full h-full object-cover md:rounded-r-[1.875rem] rounded-b-[1.25rem] md:rounded-b-[0px]"
           >

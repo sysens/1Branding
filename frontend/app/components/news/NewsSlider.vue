@@ -163,7 +163,7 @@ watch(locale, async () => {
           :aria-label="$t('common.prev')"
           @click="prev"
         >
-          <img src="/News/vector-10.png" alt="" >
+          <img src="/News/vector-10.png" width="26" height="25" alt="" >
         </button>
 
         <button
@@ -172,7 +172,7 @@ watch(locale, async () => {
           :aria-label="$t('common.next')"
           @click="next"
         >
-          <img src="/News/vector-11.png" alt="" >
+          <img src="/News/vector-11.png" width="26" height="25" alt="" >
         </button>
       </div>
     </div>
@@ -198,6 +198,8 @@ watch(locale, async () => {
           <div class="relative h-[22.5rem] overflow-hidden">
             <img
               class="w-full h-full object-cover block"
+              width="640"
+              height="360"
               :src="
                 item.image?.url
                   ? resolveImage(item.image.url)
@@ -215,6 +217,8 @@ watch(locale, async () => {
               <img
                 class="w-[0.875rem] h-[0.875rem] opacity-[0.9]"
                 src="/News/vector-9.png"
+                width="18"
+                height="20"
                 alt=""
               >
               <p class="type-small">
@@ -240,7 +244,7 @@ watch(locale, async () => {
           :aria-label="$t('common.prev')"
           @click="prev"
         >
-          <img class="w-[1.1875rem] h-auto" src="/News/vector-10.png" alt="" >
+          <img class="w-[1.1875rem] h-auto" src="/News/vector-10.png" width="26" height="25" alt="" >
         </button>
 
         <button
@@ -249,7 +253,7 @@ watch(locale, async () => {
           :aria-label="$t('common.next')"
           @click="next"
         >
-          <img class="w-[1.1875rem] h-auto" src="/News/vector-11.png" alt="" >
+          <img class="w-[1.1875rem] h-auto" src="/News/vector-11.png" width="26" height="25" alt="" >
         </button>
       </div>
     </div>

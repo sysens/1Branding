@@ -186,6 +186,7 @@ export const organizationGraph = (origin: string, locale: SeoLocale, contact: Or
       url: `${origin}/`,
       name: SITE_NAME,
       alternateName: ["One Branding", COMPANY.localName],
+      description: ORG_DESCRIPTION[locale],
       inLanguage: LANGUAGE_TAGS[locale],
       publisher: { "@id": orgId },
     },

@@ -113,6 +113,8 @@ const toNewsSlug = (id: string) => localePath({ path: `/news/${id}` });
                 v-if="item.image?.url"
                 class="w-full md:w-[41.75rem] object-cover h-full"
                 :src="resolveImage(item.image.url)"
+                width="668"
+                height="360"
                 alt=""
               >
             </div>

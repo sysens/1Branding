@@ -56,7 +56,8 @@ const sections = computed(() => {
       statement: steps.slice(0, 3).map((step) => step.name).join("\n"),
       title: copy.process.title,
       text: steps.map((step) => `**${step.name}.** ${step.text}`).join("\n\n"),
-      image: { url: props.illustration, alternativeText: props.name },
+      // Every service illustration (public/home/threeLayerLocal) is 1600x900.
+      image: { url: props.illustration, width: 1600, height: 900, alternativeText: props.name },
     },
     // What it includes.
     section2: { title: copy.includes.title, text: copy.includes.items.join("\n\n") },
