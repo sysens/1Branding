@@ -132,15 +132,16 @@ export const usePageSeo = (input: PageSeoInput) => {
     ogType: () => toValue(input.type) || "website",
     ogUrl: () => canonical.value,
     ogSiteName: "OneBranding",
-    ogLocale: () => OG_LOCALES[lang.value],
-    ogLocaleAlternate: () => alternateLocales.value.filter((code) => code !== lang.value).map((code) => OG_LOCALES[code]),
+    // en_US is Open Graph's default, so English pages name no locale; the other
+    // languages are told apart by hreflang (no og:locale:alternate).
+    ogLocale: () => (lang.value === "en" ? undefined : OG_LOCALES[lang.value]),
     ogImage: () => image.value,
     ogImageWidth: () => imageSize.value?.width,
     ogImageHeight: () => imageSize.value?.height,
     ogImageAlt: () => toValue(input.imageAlt) || fullTitle.value,
     twitterCard: "summary_large_image",
+    // No twitter:description: X falls back to og:description.
     twitterTitle: () => fullTitle.value,
-    twitterDescription: () => description.value,
     twitterImage: () => image.value,
   });
 
