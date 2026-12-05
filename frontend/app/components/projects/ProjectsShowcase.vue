@@ -25,6 +25,10 @@ const COVER = { url: "/case-study/showcase-cover.webp", width: 804, height: 466 
 // switch the page to the slider.
 const emit = defineEmits<{ slider: [] }>();
 
+// The page's main heading: the portfolio's on /projects, the service's own on
+// /services/branding (which ranks for "branding in Tashkent", not "portfolio").
+const props = defineProps<{ heading?: string }>();
+
 const { t } = useI18n();
 const caseCopy = useCaseCopy();
 
@@ -32,7 +36,7 @@ const sections = computed(() =>
   buildCaseSections(
     {
       tags: [{ label: t("projectsPage.showcase.title") }, { label: t("projectsPage.showcase.accent") }],
-      section1: { projectTitle: t("seo.projects.h1"), text: t("projectsPage.showcase.intro"), images: [COVER] },
+      section1: { projectTitle: props.heading || t("seo.projects.h1"), text: t("projectsPage.showcase.intro"), images: [COVER] },
     },
     (url) => url || "",
     caseCopy.value

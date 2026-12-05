@@ -126,7 +126,8 @@ export const organizationGraph = (origin: string, locale: SeoLocale, contact: Or
       "@type": "ProfessionalService",
       "@id": orgId,
       name: SITE_NAME,
-      alternateName: [COMPANY.localName, "OneBranding Uzbekistan"],
+      // "One Branding" is how the name is often typed (and searched).
+      alternateName: ["One Branding", COMPANY.localName, "OneBranding Uzbekistan"],
       url: `${origin}/`,
       logo: `${origin}/General/apple-touch-icon.png`,
       image: `${origin}${DEFAULT_OG_IMAGE.path}`,
@@ -184,7 +185,7 @@ export const organizationGraph = (origin: string, locale: SeoLocale, contact: Or
       // The site's home is "/" in every language; each language is listed.
       url: `${origin}/`,
       name: SITE_NAME,
-      alternateName: COMPANY.localName,
+      alternateName: ["One Branding", COMPANY.localName],
       inLanguage: LANGUAGE_TAGS[locale],
       publisher: { "@id": orgId },
     },

@@ -183,7 +183,7 @@ usePageSeo({
 </script>
 
 <template>
-  <ProjectsShowcase v-if="service.key === 'branding'">
+  <ProjectsShowcase v-if="service.key === 'branding'" :heading="copy!.h1">
     <!-- The showcase page has no call to action of its own: the form ends it. -->
     <div class="service-page service-page--template">
       <div class="service-page__frame">
