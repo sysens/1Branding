@@ -93,6 +93,8 @@ const swatches = (count: number) => ({
               <OptImage
                 :src="picture.src"
                 :alt="picture.alt"
+                :width="picture.width ?? 1600"
+                :height="Math.round((picture.width ?? 1600) / picture.ratio)"
                 :sizes="sizes(row, picture)"
                 :loading="index === firstPictures && rowIndex === 0 ? 'eager' : 'lazy'"
                 decoding="async"

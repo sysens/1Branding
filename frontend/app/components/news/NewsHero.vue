@@ -72,6 +72,7 @@ const rightImg = computed(() => resolveImage(images.value?.[1]?.url));
           sizes="xs:100vw sm:100vw md:100vw lg:1400px"
           loading="eager"
           fetchpriority="high"
+          style="aspect-ratio: 2 / 1"
           class="news-hero-image md:h-[43.75rem] h-[33.875rem] object-cover rounded-[1.875rem] w-full"
         />
       </div>
