@@ -14,7 +14,7 @@ import CaseNext from "~/components/case-study/CaseNext.vue";
 import CaseStory from "~/components/case-study/CaseStory.vue";
 import { casePlainText, type CaseStudyEntry } from "~/utils/caseStudy";
 import { buildCmsStory, type CmsStoryEntry } from "~/utils/cmsStory";
-import { isPlaceholderCopy, toMetaDescription } from "~/utils/seo";
+import { cmsEntryDescription, isPlaceholderCopy, toMetaDescription } from "~/utils/seo";
 import { isSiteLocale } from "~/utils/locales";
 
 const { t } = useI18n();
@@ -276,6 +276,7 @@ const seoTitle = computed(() => {
   return withKind.length <= 60 ? withKind : projectName.value;
 });
 const seoDescription = computed(() =>
+  cmsEntryDescription("projects", page.value) ||
   toMetaDescription(casePlainText(section1.value?.text || page.value?.section2?.text)) ||
   t("seo.projectDescription", { title: projectName.value || "OneBranding" })
 );

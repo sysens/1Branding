@@ -1,5 +1,6 @@
 import { COMPANY, COMPANY_ADDRESS, COMPANY_MAP_URL } from "./company";
 import { LANGUAGE_TAGS, type SiteLocale } from "./locales";
+import CMS_DESCRIPTIONS from "../content/cms-descriptions.json";
 
 export type SeoLocale = SiteLocale;
 
@@ -31,6 +32,16 @@ export const toMetaDescription = (value: string | null | undefined, max = 160) =
   const cut = text.slice(0, max - 1);
   return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max - 20)).trimEnd()}…`;
 };
+
+/**
+ * The search description written for one CMS case study or article. The CMS
+ * has no SEO field for them, and where the opening text has no whole sentence
+ * that fits 160 characters it would otherwise end in "…". Empty when none is written.
+ */
+export const cmsEntryDescription = (
+  collection: "projects" | "news",
+  entry: { slug?: string | null; locale?: string | null } | null | undefined
+): string => (CMS_DESCRIPTIONS as Record<string, Record<string, string>>)[`${collection}/${entry?.slug}`]?.[entry?.locale ?? ""] ?? "";
 
 /** One page's entry in the CMS "SEO" single type (the shared.seo component). */
 export type CmsSeo = { title?: string | null; description?: string | null };

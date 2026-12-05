@@ -3,7 +3,7 @@ import { articlePlainText } from "~/utils/articleText";
 import { computed, ref } from "vue";
 import NewsHero from "~/components/news/NewsHero.vue";
 import NewsSlider from "~/components/news/NewsSlider.vue";
-import { toMetaDescription } from "~/utils/seo";
+import { cmsEntryDescription, toMetaDescription } from "~/utils/seo";
 import { isSiteLocale, toSiteLocale } from "~/utils/locales";
 
 type Media = { url?: string | null };
@@ -82,7 +82,9 @@ if (slug.value && routeKey.value !== slug.value) {
 }
 
 const seoTitle = computed(() => news.value?.title?.trim() || t("seo.news.title"));
-const seoDescription = computed(() => toMetaDescription(articlePlainText(news.value?.text ?? "")) || t("seo.news.description"));
+const seoDescription = computed(
+  () => cmsEntryDescription("news", news.value) || toMetaDescription(articlePlainText(news.value?.text ?? "")) || t("seo.news.description")
+);
 // The languages this article is written in (its hreflang alternates).
 const articleLocales = computed(() => {
   const own = data.value?.data?.newsPage;
