@@ -174,17 +174,20 @@ export default defineNuxtConfig({
         // under the English home page's title.
         { name: "theme-color", content: "#000000" },
         { name: "format-detection", content: "telephone=no" },
-        { name: "application-name", content: "OneBranding" },
         { name: "apple-mobile-web-app-title", content: "OneBranding" },
+        // The same policy the server sends as a header (securityHeaders above).
+        { name: "referrer", content: "strict-origin-when-cross-origin" },
         { property: "og:site_name", content: "OneBranding" },
         { property: "og:type", content: "website" },
       ],
       link: [
         { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
         { rel: "icon", type: "image/svg+xml", href: "/General/favicon.svg" },
-        { rel: "icon", type: "image/png", sizes: "96x96", href: "/favicon-96x96.png" },
-        { rel: "apple-touch-icon", sizes: "180x180", href: "/General/apple-touch-icon.png" },
+        // The ICO (48px, for Google and old browsers) and the SVG cover every
+        // size; the 96px PNG and the touch icon's sizes added nothing.
+        { rel: "apple-touch-icon", href: "/General/apple-touch-icon.png" },
         { rel: "manifest", href: "/site.webmanifest" },
+        { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
         // Faces drawn above the fold (~40 KB each): body copy, and the bold
         // display face of the home slogan, the page's largest paint (LCP).
         { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/v2/SF-Pro-Text-Regular.woff2", crossorigin: "" },

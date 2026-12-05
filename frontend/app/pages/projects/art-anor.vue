@@ -9,6 +9,7 @@ import { computed } from "vue";
 import CaseNext from "~/components/case-study/CaseNext.vue";
 import CaseStory from "~/components/case-study/CaseStory.vue";
 import { ART_ANOR, resolveStory } from "~/utils/caseStories";
+import { toMetaDescription } from "~/utils/seo";
 
 const story = ART_ANOR;
 
@@ -39,7 +40,7 @@ usePageSeo({
   structuredData: computed(() => ({
     "@type": "CreativeWork",
     name: copy("title"),
-    description: seoDescription.value,
+    description: toMetaDescription(seoDescription.value),
     url: `${origin}${route.path}`,
     image: seoImage,
     inLanguage: locale.value,

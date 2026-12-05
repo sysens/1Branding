@@ -121,9 +121,12 @@ export const usePageSeo = (input: PageSeoInput) => {
       : "";
   });
 
+  // The description right after the title, ahead of the scripts and styles
+  // (it was 57th in the head; checkers and crawlers read the head in order).
+  useServerHead({ meta: [{ name: "description", content: () => description.value, tagPriority: -9 }] });
+
   useServerSeoMeta({
     title: () => title.value,
-    description: () => description.value,
     robots: () => indexable.value
       ? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
       : "noindex, follow",

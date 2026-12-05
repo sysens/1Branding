@@ -24,6 +24,10 @@ export const withSiteName = (title: string) => {
 export const toMetaDescription = (value: string | null | undefined, max = 160) => {
   const text = (value || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
   if (text.length <= max) return text;
+  // End on a whole sentence when one long enough fits: a snippet cut mid-word
+  // reads as broken off.
+  const sentenceEnd = Math.max(...[". ", "! ", "? "].map((mark) => text.slice(0, max + 1).lastIndexOf(mark)));
+  if (sentenceEnd >= 70) return text.slice(0, sentenceEnd + 1);
   const cut = text.slice(0, max - 1);
   return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max - 20)).trimEnd()}…`;
 };

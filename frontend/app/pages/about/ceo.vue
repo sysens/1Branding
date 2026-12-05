@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import CeoStory from "~/components/about/CeoStory.vue";
+import { toMetaDescription } from "~/utils/seo";
 
 // The CEO's page (the about page's "More" leads here): the way back to About,
 // his name over his role and the green rule, as on the about page, then how
@@ -20,7 +21,7 @@ usePageSeo({
   structuredData: computed(() => ({
     "@type": "ProfilePage",
     name: t("seo.ceo.title"),
-    description: t("seo.ceo.description"),
+    description: toMetaDescription(t("seo.ceo.description")),
     isPartOf: { "@id": `${origin}/#website` },
     mainEntity: {
       "@type": "Person",
